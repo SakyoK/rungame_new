@@ -66,14 +66,15 @@ while running:
         if spawn_timer % 60 == 0:
             hurdles.add(Hurdle(random.choice([1, 1.5, 2]), SCREEN_WIDTH))
         if spawn_timer % 160 == 0:
-            coins.add(Coin(SCREEN_WIDTH)) # 引数からplayerを消した場合
+            coins.add(Coin(SCREEN_WIDTH))
         if spawn_timer % 180 == 0:
             clouds.add(Cloud(SCREEN_WIDTH))
 
         player.update(keys)
         hurdles.update()
         clouds.update()
-        coins.update()
+        for coin in coins:
+            coin.update(player)
 
         # 衝突判定 (障害物)
         if pygame.sprite.spritecollide(player, hurdles, False):
@@ -93,7 +94,7 @@ while running:
         logo_rect = logo_img.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 - 50))
         screen.blit(logo_img, logo_rect)
         
-        start_text = font.render("Press SPACE to Start", True, BLACK)
+        start_text = font.render("Press SPACE to Start", True, WHITE)
         text_rect = start_text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 100))
         screen.blit(start_text, text_rect)
 
@@ -112,11 +113,11 @@ while running:
         over_rect = over_text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 - 50))
         screen.blit(over_text, over_rect)
 
-        final_score_text = font.render(f"Final Score: {player.score}", True, BLACK)
+        final_score_text = font.render(f"Final Score: {player.score}", True, WHITE)
         score_rect = final_score_text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 20))
         screen.blit(final_score_text, score_rect)
 
-        retry_text = font.render("Press ENTER to Retry", True, BLACK)
+        retry_text = font.render("Press ENTER to Retry", True, WHITE)
         retry_rect = retry_text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 80))
         screen.blit(retry_text, retry_rect)
 
