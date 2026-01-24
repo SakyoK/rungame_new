@@ -82,7 +82,7 @@ while running:
         if spawn_timer % 60 == 0:
             hurdles.add(Hurdle(random.choice([1, 1.5, 2]), SCREEN_WIDTH))
 
-        player.update(keys)
+        player.update(keys, clouds)
         hurdles.update()
         clouds.update()
         for coin in coins:

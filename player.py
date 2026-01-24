@@ -32,7 +32,7 @@ class Player(pygame.sprite.Sprite):
     def fall(self):
         self.jump_vel = 15
 
-    def update(self, keys):
+    def update(self, keys, clouds):
         # スペースキーが「押された瞬間」だけジャンプ
         space_now = keys[pygame.K_SPACE]
         if space_now and not self.space_pressed:
@@ -48,9 +48,28 @@ class Player(pygame.sprite.Sprite):
         self.rect.y += self.jump_vel
 
         # 地面(高さ300)に着地
+        on_ground = False
         if self.rect.y >= 300:
             self.rect.y = 300
             self.jump_count = 0  # 着地時にジャンプ回数をリセット
-
+            self.jump_vel = 0
+            on_ground = True
+        if not on_ground:
+        # プレイヤーが落下中で、かつ雲と衝突しているか
+            hits = pygame.sprite.spritecollide(self, clouds, False)
+            for cloud in hits:
+            # 「プレイヤーの足元」が「雲の上面」より少し高い位置にあるときだけ乗る
+            # (下から突き抜けるのを許容し、上から乗った時だけ止まる判定)
+                if self.jump_vel > 0 and self.rect.bottom <= cloud.rect.bottom + 10:
+                    self.rect.bottom = cloud.rect.top # 雲の上に固定
+                    self.jump_vel = 0
+                    self.jump_count = 0
+                # 雲と一緒に左に流される処理（これを入れないと雲だけ置いていかれます）
+                if self.rect.x > 100:
+                    self.rect.x -= cloud.speed 
+                else:
+                    # 左端に到達したら位置を固定する
+                    self.rect.x = 100
+                    break
     def draw(self, screen):
         screen.blit(self.image, self.rect)
