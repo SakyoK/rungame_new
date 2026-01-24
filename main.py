@@ -69,6 +69,18 @@ while running:
             coins.add(Coin(SCREEN_WIDTH))
         if spawn_timer % 180 == 0:
             clouds.add(Cloud(SCREEN_WIDTH))
+        
+        
+        
+        # --- スコアを1秒ごとに1増やす処理 ---
+        # 60フレーム(1秒)ごとにスコアを+1する
+        if spawn_timer % 60 == 0:
+            player.score += 1
+        # ----------------------------------
+
+        # 生成ロジック
+        if spawn_timer % 60 == 0:
+            hurdles.add(Hurdle(random.choice([1, 1.5, 2]), SCREEN_WIDTH))
 
         player.update(keys)
         hurdles.update()

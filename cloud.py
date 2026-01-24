@@ -6,7 +6,7 @@ import assets.images.images_path as path
 class Cloud(pygame.sprite.Sprite):
     def __init__(self, SCREEN_WIDTH):
         super().__init__()
-        self.rect = pygame.Rect(SCREEN_WIDTH, 200, 30, 40)
+        self.rect = pygame.Rect(SCREEN_WIDTH, 150, 30, 40)
         self.speed = 3
 
         # 画像を読み込む
