@@ -23,4 +23,10 @@ player_images = [resource_path("assets/images/player/player_walk1.png"),
               resource_path("assets/images/player/player_jump.png")]
 
 # 障害物
-hurdle_image = resource_path("assets/images/hurdle/hurdle.png")
+hurdle_image = resource_path("assets/images/sprites/hurdle.png")
+
+# 雲
+cloud_image = resource_path("assets/images/sprites/cloud.png")
+
+# コイン
+coin_image = resource_path("assets/images/sprites/coin.png")
